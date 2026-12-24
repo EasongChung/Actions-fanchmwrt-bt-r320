@@ -1,6 +1,6 @@
 # Actions-fanchmwrt-bt-r320
 
-Globitel BT-R320（MediaTek MT7981B / 1GB DDR4 / eMMC / MT7531AE）的 FanchmWrt（`fanchmwrt-25.12.6`）固件构建仓库。
+Globitel BT-R320（MediaTek MT7981B / 1GB DDR4 / eMMC / MT7531AE）的 FanchmWrt（`fanchmwrt-25.12.7`）固件构建仓库。
 
 本仓库采用外挂补丁与增量配置方式构建固件，构建目标保持设备既有 eMMC GPT 分区表及现有 U-Boot 不变，生成标准 `sysupgrade-tar` 格式镜像（`*-squashfs-sysupgrade.bin`）。
 
@@ -27,7 +27,7 @@ Actions-fanchmwrt-bt-r320/
 
 ## 2. 技术说明
 
-- **基础源码**：`fanchmwrt/fanchmwrt`（默认分支 `fanchmwrt-25.12.6`，Linux 6.12 内核）。
+- **基础源码**：`fanchmwrt/fanchmwrt`（默认分支 `fanchmwrt-25.12.7`，Linux 6.12 内核）。
 - **分区与引导适配**（`patches/001-mediatek-bt-r320-legacy-emmc-layout.patch`）：
   - 设备树 `chosen` 节点设置 `bootargs-override = "root=PARTLABEL=rootfs rootwait";`，移除 `production` FIT 节点依赖。
   - 构建产物切换为 `sysupgrade-tar`（`*-squashfs-sysupgrade.bin`），并补充 `SUPPORTED_DEVICES += bt,r320-emmc`。
@@ -47,7 +47,7 @@ Actions-fanchmwrt-bt-r320/
 
 1. 进入仓库 **Actions -> Build FanchmWrt for Globitel BT-R320 -> Run workflow**。
 2. 构建参数：
-   - `fanchmwrt_branch`：上游分支名，默认 `fanchmwrt-25.12.6`。
+   - `fanchmwrt_branch`：上游分支名，默认 `fanchmwrt-25.12.7`。
    - `apply_led_patch`：是否应用 GPIO 10/11/12 状态灯补丁，默认 `true`。
    - `include_istore`：是否内置 iStore 应用商店，默认 `true`。
    - `upload_release`：是否发布至 GitHub Release，默认 `true`。
@@ -59,7 +59,7 @@ Actions-fanchmwrt-bt-r320/
 # 1. 拉取构建仓库与上游源码
 git clone https://github.com/EasongChung/Actions-fanchmwrt-bt-r320.git
 cd Actions-fanchmwrt-bt-r320
-git clone --depth=1 -b fanchmwrt-25.12.6 https://github.com/fanchmwrt/fanchmwrt.git fanchmwrt-src
+git clone --depth=1 -b fanchmwrt-25.12.7 https://github.com/fanchmwrt/fanchmwrt.git fanchmwrt-src
 
 # 2. 添加 iStore 源并更新安装 Feeds（如不内置 iStore 可跳过第 1 行）
 cd fanchmwrt-src

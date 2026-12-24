@@ -6,7 +6,7 @@ on:
       fanchmwrt_branch:
         description: 'FanchmWrt upstream branch'
         required: true
-        default: 'fanchmwrt-25.12.6'
+        default: 'fanchmwrt-25.12.7'
         type: string
       apply_led_patch:
         description: 'Apply GPIO 10/11/12 RGB status LED patch'
@@ -63,7 +63,7 @@ jobs:
         run: |
           sudo mkdir -p /workdir
           sudo chown "$USER:$GROUPS" /workdir
-          git clone --depth=1 -b "${{ inputs.fanchmwrt_branch || 'fanchmwrt-25.12.6' }}" \
+          git clone --depth=1 -b "${{ inputs.fanchmwrt_branch || 'fanchmwrt-25.12.7' }}" \
             "$UPSTREAM_REPO" /workdir/fanchmwrt
           echo "UPSTREAM_SHA=$(git -C /workdir/fanchmwrt rev-parse --short HEAD)" >> "$GITHUB_ENV"
 
@@ -153,11 +153,11 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: "bt-r320-${{ env.BUILD_DATE }}"
-          name: "FanchmWrt BT-R320 (${{ inputs.fanchmwrt_branch || 'fanchmwrt-25.12.6' }}) - ${{ env.BUILD_DATE }}"
+          name: "FanchmWrt BT-R320 (${{ inputs.fanchmwrt_branch || 'fanchmwrt-25.12.7' }}) - ${{ env.BUILD_DATE }}"
           body: |
             - **Device**: Globitel BT-R320 (MT7981B / 1GB DDR4 / eMMC)
             - **Partition Mode**: Legacy eMMC `kernel` + `rootfs` (`sysupgrade.bin`, keeps existing GPT & WebUI U-Boot intact)
-            - **Upstream**: `fanchmwrt/fanchmwrt` @ `${{ inputs.fanchmwrt_branch || 'fanchmwrt-25.12.6' }}` (`${{ env.UPSTREAM_SHA }}`)
+            - **Upstream**: `fanchmwrt/fanchmwrt` @ `${{ inputs.fanchmwrt_branch || 'fanchmwrt-25.12.7' }}` (`${{ env.UPSTREAM_SHA }}`)
             - **LED Patch (GPIO 10/11/12)**: `${{ inputs.apply_led_patch }}`
             - **iStore App Center**: `${{ inputs.include_istore }}`
             - **Extra Packages**: USB Storage (`exfat`/`ntfs3`/`f2fs`/`hd-idle`), `samba4`, `docker` + `dockerman`, `ttyd`, `zh-cn`
