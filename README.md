@@ -51,7 +51,7 @@ Actions-fanchmwrt-bt-r320/
    - `apply_led_patch`：是否应用 GPIO 10/11/12 状态灯补丁，默认 `true`。
    - `include_istore`：是否内置 iStore 应用商店，默认 `true`。
    - `upload_release`：是否发布至 GitHub Release，默认 `true`。
-3. 构建完成后，在 Workflow Artifacts 或 Release 页面获取 `*-globitel_bt-r320-squashfs-sysupgrade.bin`、`*-initramfs-recovery.itb` 及 `sha256sums.txt`。
+3. 构建完成后，在 Workflow Artifacts 或 Release 页面获取 `FanchmWrt-BT-R320-<版本>-squashfs-sysupgrade-<日期>.bin`、`FanchmWrt-BT-R320-<版本>-initramfs-recovery-<日期>.itb` 及 `sha256sums.txt`。
 
 ## 4. 本地构建（Ubuntu 22.04）
 
@@ -65,7 +65,6 @@ git clone --depth=1 -b fanchmwrt-25.12.7 https://github.com/fanchmwrt/fanchmwrt.
 cd fanchmwrt-src
 echo 'src-git istore https://github.com/linkease/istore;main' >> feeds.conf.default
 ./scripts/feeds update -a && ./scripts/feeds install -a
-./scripts/feeds install -p istore -d y luci-app-store
 cd ..
 
 # 3. 应用补丁与配置（可选参数：--no-led-patch / --no-istore）
@@ -99,8 +98,8 @@ make -j"$(nproc)" || make -j1 V=s
 ### 刷写步骤
 
 1. **备份关键分区**：首次迁移前通过 SSH 备份 `factory`、`fip`、`u-boot-env` 及 `mmcblk0boot0`，并保存至本地主机。
-2. **校验哈希**：核对下载的 `*-globitel_bt-r320-squashfs-sysupgrade.bin` 与 `sha256sums.txt` 一致。
+2. **校验哈希**：核对下载的 `FanchmWrt-BT-R320-*-squashfs-sysupgrade-*.bin` 与 `sha256sums.txt` 一致。
 3. **刷入镜像**：
-   - 方式一：进入设备现有 WebUI U-Boot 恢复界面，上传 `*-squashfs-sysupgrade.bin` 刷入。
-   - 方式二：在原固件系统内通过 SSH 执行 `sysupgrade -n /tmp/*-globitel_bt-r320-squashfs-sysupgrade.bin`（跨底包切换须使用 `-n` 清除旧配置，避免无线与防火墙配置冲突）。
+   - 方式一：进入设备现有 WebUI U-Boot 恢复界面，上传 `FanchmWrt-BT-R320-*-squashfs-sysupgrade-*.bin` 刷入。
+   - 方式二：在原固件系统内通过 SSH 执行 `sysupgrade -n /tmp/FanchmWrt-BT-R320-*-squashfs-sysupgrade-*.bin`（跨底包切换须使用 `-n` 清除旧配置，避免无线与防火墙配置冲突）。
 4. **后续维护**：刷入后可在 LuCI **系统 -> 挂载点** 重新挂载原有数据分区；如需将 Docker 存储迁移至大容量数据分区，可在 LuCI 修改 Docker `data-root` 路径。如需退回原固件，重新进入 WebUI U-Boot 刷入原版 `sysupgrade.bin` 即可。
